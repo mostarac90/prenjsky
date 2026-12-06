@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenj Sky 2027 - Mountain Race</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Prenj Sky 2027</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#register" class="nav-link">Register</a></li>
+                <li><a href="#participants" class="nav-link">Participants</a></li>
+                <li><a href="#info" class="nav-link">Info</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <img src="hero.jpg" alt="Prenj Mountain" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Prenj Sky 2027</h1>
+            <p class="subtitle">Mountain Trail Race at Prenj</p>
+            <div class="race-details">
+                <span class="detail">📍 Rujiste → Mostar</span>
+                <span class="detail">📅 July 2027</span>
+                <span class="detail">🔓 Registration Opens January 1</span>
+            </div>
+            <a href="#register" class="cta-button">Register Now</a>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2>Race Courses</h2>
+            <div class="courses-grid">
+                <!-- Green Course -->
+                <div class="course-card green">
+                    <img src="green.jpg" alt="Green Course - Beginner Trail" class="course-image">
+                    <div class="course-header">
+                        <h3>Green Course</h3>
+                        <span class="difficulty distance-badge">15 km</span>
+                    </div>
+                    <div class="course-content">
+                        <p class="description">Perfect for trail running beginners and family participation.</p>
+                        <ul class="course-features">
+                            <li>✓ Scenic routes</li>
+                            <li>✓ Well-marked paths</li>
+                            <li>✓ Support stations</li>
+                        </ul>
+                        <div class="race-info">
+                            <div class="info-item">
+                                <span class="info-label">📅 Date & Time:</span>
+                                <span class="info-value">24 July 2027, 08:00 AM</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">⏱️ Time Limit:</span>
+                                <span class="info-value">4 hours</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">⛰️ Elevation Gain:</span>
+                                <span class="info-value">600 m</span>
+                            </div>
+                        </div>
+                        <div class="pricing-box-compact">
+                            <div class="price-item-compact early-bird">
+                                <span class="price-label-compact">Early Bird</span>
+                                <span class="price-amount-compact">€20 / 40 BAM</span>
+                            </div>
+                            <div class="price-item-compact regular">
+                                <span class="price-label-compact">Regular</span>
+                                <span class="price-amount-compact">€30</span>
+                            </div>
+                        </div>
+                        <div class="course-buttons">
+                            <button class="btn btn-secondary" onclick="toggleCourseDetails('green')">Course Details</button>
+                            <button class="btn btn-primary">Buy Entry Fee</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yellow Course -->
+                <div class="course-card yellow">
+                    <img src="yellow.jpg" alt="Yellow Course - Intermediate Trail" class="course-image">
+                    <div class="course-header">
+                        <h3>Yellow Course</h3>
+                        <span class="difficulty distance-badge">20 km</span>
+                    </div>
+                    <div class="course-content">
+                        <p class="description">A challenging course for experienced trail runners.</p>
+                        <ul class="course-features">
+                            <li>✓ Technical terrain</li>
+                            <li>✓ Mountain views</li>
+                            <li>✓ Multiple checkpoints</li>
+                        </ul>
+                        <div class="race-info">
+                            <div class="info-item">
+                                <span class="info-label">📅 Date & Time:</span>
+                                <span class="info-value">15 July 2027, 08:00 AM</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">⏱️ Time Limit:</span>
+                                <span class="info-value">4 hours</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">⛰️ Elevation Gain:</span>
+                                <span class="info-value">1400 m</span>
+                            </div>
+                        </div>
+                        <div class="pricing-box-compact">
+                            <div class="price-item-compact early-bird">
+                                <span class="price-label-compact">Early Bird</span>
+                                <span class="price-amount-compact">€30</span>
+                            </div>
+                            <div class="price-item-compact regular">
+                                <span class="price-label-compact">Regular</span>
+                                <span class="price-amount-compact">€40</span>
+                            </div>
+                        </div>
+                        <div class="course-buttons">
+                            <button class="btn btn-secondary" onclick="toggleCourseDetails('yellow')">Course Details</button>
+                            <button class="btn btn-primary">Buy Entry Fee</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blue Course -->
+                <div class="course-card blue">
+                    <img src="blue.jpg" alt="Blue Course - Expert Trail" class="course-image">
+                    <div class="course-header">
+                        <h3>Blue Course</h3>
+                        <span class="difficulty distance-badge">33 km</span>
+                    </div>
+                    <div class="course-content">
+                        <p class="description">The ultimate challenge for experienced mountain runners.</p>
+                        <ul class="course-features">
+                            <li>✓ Alpine terrain</li>
+                            <li>✓ High altitude</li>
+                            <li>✓ Extreme views</li>
+                        </ul>
+                        <div class="race-info">
+                            <div class="info-item">
+                                <span class="info-label">📅 Date & Time:</span>
+                                <span class="info-value">24 July 2027, 08:00 AM</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">⏱️ Time Limit:</span>
+                                <span class="info-value">8 hours</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">⛰️ Elevation Gain:</span>
+                                <span class="info-value">2100 m</span>
+                            </div>
+                        </div>
+                        <div class="pricing-box-compact">
+                            <div class="price-item-compact early-bird">
+                                <span class="price-label-compact">Early Bird</span>
+                                <span class="price-amount-compact">€40</span>
+                            </div>
+                            <div class="price-item-compact regular">
+                                <span class="price-label-compact">Regular</span>
+                                <span class="price-amount-compact">€50</span>
+                            </div>
+                        </div>
+                        <div class="course-buttons">
+                            <button class="btn btn-secondary" onclick="toggleCourseDetails('blue')">Course Details</button>
+                            <button class="btn btn-primary">Buy Entry Fee</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="registration">
+        <div class="container">
+            <h2>Register for Prenj Sky 2027</h2>
+            <div class="registration-container">
+                <form class="registration-form" id="registrationForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" name="age" min="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <input type="text" id="country" name="country" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Select Course *</label>
+                        <select id="course" name="course" required>
+                            <option value="">Choose a course...</option>
+                            <option value="green">Green Course (Beginner)</option>
+                            <option value="yellow">Yellow Course (Intermediate)</option>
+                            <option value="blue">Blue Course (Expert)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the race terms and conditions</label>
+                    </div>
+
+                    <button type="submit" class="submit-button">Register</button>
+                </form>
+
+                <div class="registration-info">
+                    <h3>Registration Information</h3>
+                    <ul>
+                        <li><strong>Early Bird:</strong> Limited spots with early registration</li>
+                        <li><strong>Gear Requirements:</strong> Trail running shoes, hydration pack</li>
+                        <li><strong>Race Kit:</strong> Included with registration</li>
+                        <li><strong>Support:</strong> Water stations at key points</li>
+                        <li><strong>Timing:</strong> Electronic timing chips provided</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Participants Section -->
+    <section id="participants" class="participants">
+        <div class="container">
+            <h2>Registered Participants</h2>
+            <div class="participants-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalParticipants">0</span>
+                    <span class="stat-label">Total Participants</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="greenCount">0</span>
+                    <span class="stat-label">Green Course</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="yellowCount">0</span>
+                    <span class="stat-label">Yellow Course</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="blueCount">0</span>
+                    <span class="stat-label">Blue Course</span>
+                </div>
+            </div>
+
+            <div class="participants-list">
+                <h3>Participant List</h3>
+                <table id="participantsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Country</th>
+                            <th>Course</th>
+                        </tr>
+                    </thead>
+                    <tbody id="participantsBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 20px; color: #999;">
+                                No participants yet. Be the first to register!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="info" class="info">
+        <div class="container">
+            <h2>Race Information</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📍 Location</h3>
+                    <p>Start: Rujiste<br>Finish: Mostar<br>Mountain: Prenj<br>Bosnia and Herzegovina</p>
+                </div>
+                <div class="info-card">
+                    <h3>📅 Date & Registration</h3>
+                    <p>Race: July 2027<br>Registration Opens: January 1, 2027<br>Exact date TBA</p>
+                </div>
+                <div class="info-card">
+                    <h3>🏆 Categories</h3>
+                    <p>3 Course Options<br>Green, Yellow, Blue<br>All skill levels welcome</p>
+                </div>
+                <div class="info-card">
+                    <h3>✓ Organizer</h3>
+                    <p>Mostarska Trail Liga<br>Official Race Partner<br>High Quality Standards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2027 Prenj Sky Mountain Race</p>
+            <p>Organized by Mostarska Trail Liga</p>
+            <p>Registration opens January 1, 2027</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Course Details Modal -->
+    <div id="courseModal" class="modal"></div>
+</body>
+</html>
