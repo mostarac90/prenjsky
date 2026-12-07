@@ -475,6 +475,50 @@ body {
     gap: 0.4rem;
 }
 
+/* Course card facts: elevation, time limit, start */
+.course-card.green { --race: var(--green); }
+.course-card.yellow { --race: var(--yellow); }
+.course-card.blue { --race: var(--blue); }
+
+.course-card-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 3px solid var(--race);
+    border-bottom: 1px solid #eee;
+}
+
+.card-fact {
+    padding: 0.9rem 0.6rem;
+    text-align: center;
+}
+
+.card-fact + .card-fact {
+    border-left: 1px solid #eee;
+}
+
+.card-fact dt {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7f8c8d;
+    margin-bottom: 0.3rem;
+}
+
+.card-fact dd {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--primary-color);
+}
+
+.card-fact small {
+    font-size: 0.6em;
+    font-weight: 700;
+    color: var(--race);
+    margin-left: 0.15rem;
+}
+
 .course-card-pricing {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -511,6 +555,57 @@ body {
     font-size: 1.3rem;
     font-weight: 700;
     color: var(--primary-color);
+}
+
+/* Course card fees: one joined panel, early bird highlighted in the course colour */
+.course-card-pricing {
+    gap: 0;
+    border: 1px solid #e6e9eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.course-card .course-card-pricing .price-item {
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border: none;
+    border-radius: 0;
+    background: var(--white);
+    text-align: left;
+}
+
+.course-card .course-card-pricing .price-item.early-bird {
+    background: color-mix(in srgb, var(--race) 9%, var(--white));
+    box-shadow: inset 3px 0 0 var(--race);
+}
+
+.course-card .course-card-pricing .price-item.regular {
+    border-left: 1px solid #e6e9eb;
+}
+
+.course-card-pricing .price-label {
+    margin: 0;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #7f8c8d;
+}
+
+.course-card-pricing .early-bird .price-label {
+    color: var(--primary-color);
+}
+
+.course-card-pricing .price-value {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--primary-color);
+}
+
+.course-card-pricing .regular .price-value {
+    font-weight: 700;
+    color: #7f8c8d;
 }
 
 .course-card-actions {
