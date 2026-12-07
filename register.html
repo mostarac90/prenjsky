@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Prenj Sky 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Prenj Sky 2027</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#courses" class="nav-link">Courses</a></li>
+                <li><a href="register.html" class="nav-link">Register</a></li>
+                <li><a href="participants.html" class="nav-link">Participants</a></li>
+                <li><a href="info.html" class="nav-link">Info</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section id="register" class="registration">
+        <div class="container">
+            <h2>Register for Prenj Sky 2027</h2>
+            <div class="registration-container">
+                <form class="registration-form" id="registrationForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" name="age" min="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <input type="text" id="country" name="country" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Select Course *</label>
+                        <select id="course" name="course" required>
+                            <option value="">Choose a course...</option>
+                            <option value="green">Green Course (Beginner)</option>
+                            <option value="yellow">Yellow Course (Intermediate)</option>
+                            <option value="blue">Blue Course (Expert)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the race terms and conditions</label>
+                    </div>
+
+                    <button type="submit" class="submit-button">Register</button>
+                </form>
+
+                <div class="registration-info">
+                    <h3>Registration Information</h3>
+                    <ul>
+                        <li><strong>Early Bird:</strong> Limited spots with early registration</li>
+                        <li><strong>Gear Requirements:</strong> Trail running shoes, hydration pack</li>
+                        <li><strong>Race Kit:</strong> Included with registration</li>
+                        <li><strong>Support:</strong> Water stations at key points</li>
+                        <li><strong>Timing:</strong> Electronic timing chips provided</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2027 Prenj Sky Mountain Race</p>
+            <p>Organized by Mostarska Trail Liga</p>
+            <p>Registration opens January 1, 2027</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
