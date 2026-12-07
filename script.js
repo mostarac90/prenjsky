@@ -2,7 +2,197 @@
 document.addEventListener('DOMContentLoaded', function() {
     loadParticipants();
     setupFormSubmission();
+    initializeLanguagePicker();
 });
+
+// Language translations
+const translations = {
+    en: {
+        home: 'Home',
+        courses: 'Courses',
+        register: 'Register',
+        participants: 'Participants',
+        info: 'Info',
+        raceTitle: 'Prenj Sky 2027',
+        mountainTrail: 'Mountain Trail Race at Prenj',
+        location: '📍 Rujiste → Mostar',
+        date: '📅 July 2027',
+        registrationOpens: '🔓 Registration Opens January 1',
+        registerNow: 'Register Now',
+        raceCourses: 'Race Courses',
+        greenCourse: 'Green Course',
+        yellowCourse: 'Yellow Course',
+        blueCourse: 'Blue Course',
+        greenDescription: 'Perfect for trail running beginners and family participation. Scenic routes through the Prenj mountain foothills with well-marked paths and clear navigation. Support stations at regular intervals throughout the course.',
+        yellowDescription: 'A challenging course for experienced trail runners. Technical terrain with varied elevation changes, stunning mountain views throughout the course, and multiple aid stations and checkpoint support along the way.',
+        blueDescription: 'The ultimate challenge for experienced mountain runners. Alpine terrain with extreme elevation gain, high altitude sections with breathtaking vistas, and comprehensive support network along the entire route for safety.',
+        earlyBird: 'Early bird · to 30 Mar',
+        regular: 'Regular · 31 Mar+',
+        buyEntryFee: 'Buy entry fee',
+        courseDetails: 'Course details',
+        km: 'KM',
+        footer: '© 2027 Prenj Sky Mountain Race'
+    },
+    bs: {
+        home: 'Početna',
+        courses: 'Trkačke staze',
+        register: 'Registracija',
+        participants: 'Učesnici',
+        info: 'Info',
+        raceTitle: 'Prenj Sky 2027',
+        mountainTrail: 'Planinska trkačka utrka na Prenj',
+        location: '📍 Rujiste → Mostar',
+        date: '📅 Jula 2027',
+        registrationOpens: '🔓 Registracija počinje 1. januara',
+        registerNow: 'Registruj se sada',
+        raceCourses: 'Trkačke staze',
+        greenCourse: 'Zelena staza',
+        yellowCourse: 'Žuta staza',
+        blueCourse: 'Plava staza',
+        greenDescription: 'Savršena za početnike i porodičnu participation. Scenski putevi kroz prednogore planine Prenj sa dobro označenim stazama i jasnom navigacijom. Stanice za podršku na redovnim intervalima tokom trkačke staze.',
+        yellowDescription: 'Izazovna staza za iskusne trkače. Tehnički teren sa različitim visinama, fantastičnim planinama kroz vjetar, sa nekoliko stanica za pomoć i kontrolnih punktova.',
+        blueDescription: 'Ultimativni izazov za iskusne planinare. Alpski teren sa ekstremnim nagibom, sekcije na velikom uzmaču sa zadivljujućim pogledima i komprehenzivnom mrežom podrške duž cijele rute.',
+        earlyBird: 'Rana prijava · do 30. mart',
+        regular: 'Regularno · 31. mart+',
+        buyEntryFee: 'Kupi ulaznu kartu',
+        courseDetails: 'Detalji staze',
+        km: 'KM',
+        footer: '© 2027 Prenj Sky Mountain Utrka'
+    }
+};
+
+// Currency conversion
+const prices = {
+    green: { eur: 20, bam: 40 },
+    greenRegular: { eur: 30, bam: 60 },
+    yellow: { eur: 30, bam: 60 },
+    yellowRegular: { eur: 40, bam: 80 },
+    blue: { eur: 40, bam: 80 },
+    blueRegular: { eur: 50, bam: 100 }
+};
+
+// Initialize language picker
+function initializeLanguagePicker() {
+    const langButtons = document.querySelectorAll('.lang-btn');
+    
+    langButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const lang = this.dataset.lang;
+            setLanguage(lang);
+            
+            // Update active button
+            langButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Set initial language from localStorage or default to English
+    const savedLang = localStorage.getItem('prenjSkyLang') || 'en';
+    setLanguage(savedLang);
+    document.querySelector(`.lang-btn[data-lang="${savedLang}"]`).classList.add('active');
+}
+
+// Set language and update all content
+function setLanguage(lang) {
+    localStorage.setItem('prenjSkyLang', lang);
+    updatePageContent(lang);
+    updatePrices(lang);
+}
+
+// Update all text content on the page
+function updatePageContent(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    // Update navigation
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navTexts = [t.home, t.courses, t.register, t.participants, t.info];
+    navLinks.forEach((link, index) => {
+        if (link.textContent) link.textContent = navTexts[index] || link.textContent;
+    });
+
+    // Update hero section
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+    });
+
+    // Update dynamic elements
+    const raceDetailsSpans = document.querySelectorAll('.detail');
+    if (raceDetailsSpans.length >= 3) {
+        raceDetailsSpans[0].textContent = t.location;
+        raceDetailsSpans[1].textContent = t.date;
+        raceDetailsSpans[2].textContent = t.registrationOpens;
+    }
+
+    // Update buttons
+    const ctaButton = document.querySelector('.cta-button');
+    if (ctaButton) ctaButton.textContent = t.registerNow;
+
+    // Update course sections
+    const courseTitles = document.querySelectorAll('.courses-list > .course-card-horizontal > .course-middle > h3');
+    if (courseTitles.length >= 3) {
+        courseTitles[0].textContent = t.greenCourse;
+        courseTitles[1].textContent = t.yellowCourse;
+        courseTitles[2].textContent = t.blueCourse;
+    }
+
+    // Update course descriptions
+    const descriptions = document.querySelectorAll('.course-card-horizontal > .course-middle > .description');
+    if (descriptions.length >= 3) {
+        descriptions[0].textContent = t.greenDescription;
+        descriptions[1].textContent = t.yellowDescription;
+        descriptions[2].textContent = t.blueDescription;
+    }
+
+    // Update buttons
+    const actionButtons = document.querySelectorAll('.course-action-buttons');
+    actionButtons.forEach(btn => {
+        const primary = btn.querySelector('.btn-primary');
+        const secondary = btn.querySelector('.btn-secondary');
+        if (primary) primary.textContent = t.buyEntryFee;
+        if (secondary) secondary.textContent = t.courseDetails;
+    });
+
+    // Update "Race Courses" section title
+    const coursesSectionTitle = document.querySelector('.courses > .container > h2');
+    if (coursesSectionTitle) coursesSectionTitle.textContent = t.raceCourses;
+}
+
+// Update prices based on language
+function updatePrices(lang) {
+    const isBosnia = lang === 'bs';
+    const currency = isBosnia ? 'BAM' : '€';
+    
+    const coursePrices = document.querySelectorAll('.pricing-vertical');
+    
+    coursePrices.forEach((pricingBox, courseIndex) => {
+        const priceRows = pricingBox.querySelectorAll('.price-row');
+        
+        if (courseIndex === 0) { // Green
+            if (priceRows[0]) {
+                priceRows[0].querySelector('.price-amount-line').textContent = isBosnia ? '40 ' + currency : '€20';
+            }
+            if (priceRows[1]) {
+                priceRows[1].querySelector('.price-amount-line').textContent = isBosnia ? '60 ' + currency : '€30';
+            }
+        } else if (courseIndex === 1) { // Yellow
+            if (priceRows[0]) {
+                priceRows[0].querySelector('.price-amount-line').textContent = isBosnia ? '60 ' + currency : '€30';
+            }
+            if (priceRows[1]) {
+                priceRows[1].querySelector('.price-amount-line').textContent = isBosnia ? '80 ' + currency : '€40';
+            }
+        } else if (courseIndex === 2) { // Blue
+            if (priceRows[0]) {
+                priceRows[0].querySelector('.price-amount-line').textContent = isBosnia ? '80 ' + currency : '€40';
+            }
+            if (priceRows[1]) {
+                priceRows[1].querySelector('.price-amount-line').textContent = isBosnia ? '100 ' + currency : '€50';
+            }
+        }
+    });
+}
 
 // Course details modal/expandable content
 function toggleCourseDetails(courseId) {

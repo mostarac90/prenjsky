@@ -4,263 +4,171 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Green Course - Prenj Sky 2027</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="race-green">
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand">Prenj Sky 2027</div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="index.html#courses" class="nav-link">Courses</a></li>
-                <li><a href="register.html" class="nav-link">Register</a></li>
-                <li><a href="participants.html" class="nav-link">Participants</a></li>
-                <li><a href="info.html" class="nav-link">Info</a></li>
-            </ul>
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#courses" class="nav-link">Courses</a></li>
+                    <li><a href="register.html" class="nav-link">Register</a></li>
+                    <li><a href="participants.html" class="nav-link">Participants</a></li>
+                    <li><a href="info.html" class="nav-link">Info</a></li>
+                </ul>
+                <div class="language-picker">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="bs">BS</button>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <!-- Course Detail Section -->
-    <section class="course-detail">
+    <!-- Race Hero -->
+    <section class="race-hero">
+        <img src="green.jpg" alt="Green Course on Prenj mountain" class="race-hero-image">
+        <div class="container race-hero-body">
+            <span class="race-hero-tag">Beginner-Friendly Mountain Trail</span>
+            <h1>Green Course</h1>
+            <p class="race-hero-sub">Rujište → Rujište · Start at 08:00 AM</p>
+        </div>
+        <nav class="race-nav" aria-label="Race sections">
+            <div class="container">
+                <a href="#route">Route</a>
+                <a href="#info">Race info</a>
+                <a href="#equipment">Equipment</a>
+                <a href="register.html">Register</a>
+            </div>
+        </nav>
+    </section>
+
+    <!-- Stats -->
+    <section class="container">
+        <dl class="race-stats">
+            <div class="race-stat" data-reveal><dt>Distance</dt><dd><span data-count="15">15</span><small>km</small></dd></div>
+            <div class="race-stat" data-reveal><dt>Elevation gain</dt><dd><span data-count="600">600</span><small>m</small></dd></div>
+            <div class="race-stat" data-reveal><dt>Highest point</dt><dd><span data-count="1850">1,850</span><small>m</small></dd></div>
+            <div class="race-stat" data-reveal><dt>Time limit</dt><dd><span data-count="4">4</span><small>hours</small></dd></div>
+        </dl>
+    </section>
+
+    <!-- Route: map stays pinned while the chapters scroll and the course is drawn -->
+    <section class="route" id="route" data-route="green" data-distance="15">
+        <div class="route-stage">
+            <div class="route-map"></div>
+            <div class="route-hud">
+                <div class="route-km"><span data-route-km>0.0</span> / 15 km</div>
+                <svg class="route-profile" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><clipPath id="routeProfileClip"><rect data-route-clip x="0" y="0" width="0" height="200"/></clipPath></defs>
+                    <polygon class="route-profile-bg" points="0,200 0,180 50,170 100,160 150,120 200,100 250,90 300,100 350,120 400,140 450,160 500,170 550,175 600,180 600,200"/>
+                    <polygon class="route-profile-fill" clip-path="url(#routeProfileClip)" points="0,200 0,180 50,170 100,160 150,120 200,100 250,90 300,100 350,120 400,140 450,160 500,170 550,175 600,180 600,200"/>
+                </svg>
+            </div>
+        </div>
+        <div class="route-flow">
+            <article class="route-chapter" data-km="0">
+                <div class="route-panel">
+                    <span class="route-panel-km">Start · Rujište · 0 km</span>
+                    <h2>The Route</h2>
+                    <p>The Green Course offers a perfect introduction to mountain trail running. Designed for beginners and families, this scenic route winds through the beautiful Prenj mountain foothills with well-marked paths and clear navigation throughout.</p>
+                </div>
+            </article>
+            <article class="route-chapter" data-km="10">
+                <div class="route-panel">
+                    <span class="route-panel-km">Checkpoint · 10 km</span>
+                    <h2>Spectacular views</h2>
+                    <p>Runners will experience moderate elevation changes with spectacular views of the surrounding landscape. The course is fully supported with water stations at regular intervals and medical staff stationed at key checkpoints. This is an ideal course for those wanting to experience mountain trail running in a safe and welcoming environment.</p>
+                </div>
+            </article>
+            <article class="route-chapter" data-km="15">
+                <div class="route-panel">
+                    <span class="route-panel-km">Finish · Rujište · 15 km</span>
+                    <h2>Back to Rujište</h2>
+                    <p>Start and finish points are at Rujiste with the route following established trails that showcase the natural beauty and biodiversity of the Prenj region.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Race Info -->
+    <section class="race-section race-section--stone" id="info">
         <div class="container">
-            <!-- Header -->
-            <div class="course-detail-header green">
-                <div>
-                    <h1>🟢 Green Course</h1>
-                    <p class="course-subtitle">Beginner-Friendly Mountain Trail</p>
-                </div>
-                <div class="course-quick-stats">
-                    <div class="stat">
-                        <span class="stat-label">Distance</span>
-                        <span class="stat-big">15 KM</span>
+            <h2 class="race-h2">Race info</h2>
+            <div class="race-info-grid">
+                <article class="race-info-card" data-reveal>
+                    <h3>Time limits &amp; cutoffs</h3>
+                    <ul class="race-info-list">
+                        <li><strong>Total time limit: 4 hours</strong><span>Must finish by 12:00 PM (started at 08:00 AM)</span></li>
+                        <li><strong>Checkpoint cutoff (10 km mark): 1 hour 30 minutes</strong><span>Runners not reaching this checkpoint by this time will be swept from course</span></li>
+                        <li><strong>Course closure: 12:00 PM (noon)</strong><span>All aid stations will close at this time regardless of time limit</span></li>
+                    </ul>
+                </article>
+                <article class="race-info-card" data-reveal>
+                    <h3>Elevation</h3>
+                    <ul class="race-info-list">
+                        <li><strong>Total elevation gain</strong><span>600 m</span></li>
+                        <li><strong>Highest point</strong><span>1,850 m</span></li>
+                        <li><strong>Lowest point</strong><span>1,250 m</span></li>
+                        <li><strong>Average grade</strong><span>4%</span></li>
+                    </ul>
+                </article>
+                <article class="race-info-card" data-reveal>
+                    <h3>Race bib pickup</h3>
+                    <p><strong>Rujiste Race HQ</strong><br>Mountain Trailhead Parking Area<br>Prenj, Mostar</p>
+                    <p><strong>Race Day:</strong> 06:00 AM - 07:30 AM<br>Arrive early to collect your bib and timing chip</p>
+                    <p><strong>What you'll receive:</strong><br>✓ Race bib with number<br>✓ Electronic timing chip<br>✓ Course map and information<br>✓ Race kit and merchandise</p>
+                </article>
+                <article class="race-info-card" data-reveal>
+                    <h3>Race fee includes</h3>
+                    <ul class="race-info-list">
+                        <li>🏷️ Race bib &amp; timing chip</li>
+                        <li>💧 Water &amp; aid stations</li>
+                        <li>🩹 Medical support</li>
+                        <li>🏅 Finisher medal</li>
+                        <li>🎒 Race kit &amp; merchandise</li>
+                        <li>🍎 Post-race snacks</li>
+                        <li>📜 Certificate of completion</li>
+                        <li>📸 Race photography</li>
+                    </ul>
+                </article>
+                <article class="race-info-card" data-reveal>
+                    <h3>Pricing</h3>
+                    <div class="race-info-prices">
+                        <div class="race-info-price"><span>Early Bird</span><strong>€20</strong><span>40 BAM</span><span>Until 30 March 2027</span></div>
+                        <div class="race-info-price"><span>Regular Price</span><strong>€30</strong><span>From 31 March 2027</span></div>
                     </div>
-                    <div class="stat">
-                        <span class="stat-label">Elevation</span>
-                        <span class="stat-big">600 M</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-label">Time Limit</span>
-                        <span class="stat-big">4 HOURS</span>
-                    </div>
-                </div>
+                    <a href="register.html" class="btn btn-primary">Register Now</a>
+                </article>
+                <article class="race-info-card" data-reveal>
+                    <h3>Download course file</h3>
+                    <p class="gpx-description">Download the course in GPX format for use with your GPS device or running app</p>
+                    <a href="#" class="btn-download" download>
+                        <span class="download-icon">📥</span>
+                        Download GPX File
+                    </a>
+                    <p class="gpx-note">Compatible with: Garmin, Strava, AllTrails, Apple Maps, Google Maps</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment -->
+    <section class="race-section" id="equipment">
+        <div class="container">
+            <h2 class="race-h2">Obligatory equipment</h2>
+            <div class="equip-grid">
+                <div class="equip-item" data-reveal><span class="equip-icon">👟</span><div><strong>Trail Running Shoes</strong><p>Must be specifically designed for trail running with good ankle support and grip</p></div></div>
+                <div class="equip-item" data-reveal><span class="equip-icon">💧</span><div><strong>Hydration Pack or Bottle</strong><p>Minimum 1 liter capacity. Personal hydration is essential</p></div></div>
+                <div class="equip-item" data-reveal><span class="equip-icon">🎒</span><div><strong>Backpack</strong><p>Lightweight pack (8-15L) to carry obligatory items and personal supplies</p></div></div>
+                <div class="equip-item" data-reveal><span class="equip-icon">🆔</span><div><strong>Race Bib Number</strong><p>Must be worn visibly throughout the race for identification</p></div></div>
+                <div class="equip-item" data-reveal><span class="equip-icon">📱</span><div><strong>Mobile Phone</strong><p>Recommended for emergencies (preferably fully charged)</p></div></div>
+                <div class="equip-item" data-reveal><span class="equip-icon">🏥</span><div><strong>Basic First Aid Kit</strong><p>Blister treatment, bandages, and any personal medications</p></div></div>
             </div>
 
-            <!-- Main Content Grid -->
-            <div class="course-detail-content">
-                <!-- Left Column -->
-                <div class="course-detail-left">
-                    <!-- About Course -->
-                    <div class="detail-section">
-                        <h2>About The Course</h2>
-                        <p>The Green Course offers a perfect introduction to mountain trail running. Designed for beginners and families, this scenic route winds through the beautiful Prenj mountain foothills with well-marked paths and clear navigation throughout.</p>
-                        <p>Runners will experience moderate elevation changes with spectacular views of the surrounding landscape. The course is fully supported with water stations at regular intervals and medical staff stationed at key checkpoints. This is an ideal course for those wanting to experience mountain trail running in a safe and welcoming environment.</p>
-                        <p>Start and finish points are at Rujiste with the route following established trails that showcase the natural beauty and biodiversity of the Prenj region.</p>
-                    </div>
-
-                    <!-- Elevation Profile -->
-                    <div class="detail-section">
-                        <h2>Elevation Profile</h2>
-                        <div class="elevation-profile">
-                            <svg viewBox="0 0 600 200" class="elevation-chart">
-                                <polyline points="0,180 50,170 100,160 150,120 200,100 250,90 300,100 350,120 400,140 450,160 500,170 550,175 600,180" 
-                                    fill="rgba(39, 174, 96, 0.3)" stroke="#27ae60" stroke-width="2"/>
-                                <line x1="0" y1="180" x2="600" y2="180" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/>
-                            </svg>
-                            <div class="elevation-stats">
-                                <div class="elev-stat">
-                                    <span class="elev-label">Total Elevation Gain</span>
-                                    <span class="elev-value">600 m</span>
-                                </div>
-                                <div class="elev-stat">
-                                    <span class="elev-label">Highest Point</span>
-                                    <span class="elev-value">1,850 m</span>
-                                </div>
-                                <div class="elev-stat">
-                                    <span class="elev-label">Lowest Point</span>
-                                    <span class="elev-value">1,250 m</span>
-                                </div>
-                                <div class="elev-stat">
-                                    <span class="elev-label">Average Grade</span>
-                                    <span class="elev-value">4%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Time Limits -->
-                    <div class="detail-section">
-                        <h2>Time Limits & Cutoffs</h2>
-                        <div class="time-limits">
-                            <div class="time-limit-item">
-                                <span class="time-label">Total Time Limit</span>
-                                <span class="time-value">4 hours</span>
-                                <p>Must finish by 12:00 PM (started at 08:00 AM)</p>
-                            </div>
-                            <div class="time-limit-item">
-                                <span class="time-label">Checkpoint Cutoff (10 km mark)</span>
-                                <span class="time-value">1 hour 30 minutes</span>
-                                <p>Runners not reaching this checkpoint by this time will be swept from course</p>
-                            </div>
-                            <div class="time-limit-item">
-                                <span class="time-label">Course Closure</span>
-                                <span class="time-value">12:00 PM (noon)</span>
-                                <p>All aid stations will close at this time regardless of time limit</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Equipment -->
-                    <div class="detail-section">
-                        <h2>Obligatory Equipment</h2>
-                        <div class="equipment-list">
-                            <div class="equipment-item">
-                                <span class="equipment-icon">👟</span>
-                                <div>
-                                    <strong>Trail Running Shoes</strong>
-                                    <p>Must be specifically designed for trail running with good ankle support and grip</p>
-                                </div>
-                            </div>
-                            <div class="equipment-item">
-                                <span class="equipment-icon">💧</span>
-                                <div>
-                                    <strong>Hydration Pack or Bottle</strong>
-                                    <p>Minimum 1 liter capacity. Personal hydration is essential</p>
-                                </div>
-                            </div>
-                            <div class="equipment-item">
-                                <span class="equipment-icon">🎒</span>
-                                <div>
-                                    <strong>Backpack</strong>
-                                    <p>Lightweight pack (8-15L) to carry obligatory items and personal supplies</p>
-                                </div>
-                            </div>
-                            <div class="equipment-item">
-                                <span class="equipment-icon">🆔</span>
-                                <div>
-                                    <strong>Race Bib Number</strong>
-                                    <p>Must be worn visibly throughout the race for identification</p>
-                                </div>
-                            </div>
-                            <div class="equipment-item">
-                                <span class="equipment-icon">📱</span>
-                                <div>
-                                    <strong>Mobile Phone</strong>
-                                    <p>Recommended for emergencies (preferably fully charged)</p>
-                                </div>
-                            </div>
-                            <div class="equipment-item">
-                                <span class="equipment-icon">🏥</span>
-                                <div>
-                                    <strong>Basic First Aid Kit</strong>
-                                    <p>Blister treatment, bandages, and any personal medications</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Race Bib Pickup -->
-                    <div class="detail-section">
-                        <h2>Race Bib Pickup</h2>
-                        <div class="bib-pickup">
-                            <div class="bib-info-block">
-                                <h3>Pickup Location</h3>
-                                <p><strong>Rujiste Race HQ</strong><br>Mountain Trailhead Parking Area<br>Prenj, Mostar</p>
-                            </div>
-                            <div class="bib-info-block">
-                                <h3>Pickup Times</h3>
-                                <p><strong>Race Day:</strong> 06:00 AM - 07:30 AM<br>Arrive early to collect your bib and timing chip</p>
-                            </div>
-                            <div class="bib-info-block">
-                                <h3>What You'll Receive</h3>
-                                <ul style="list-style: none; padding: 0;">
-                                    <li>✓ Race bib with number</li>
-                                    <li>✓ Electronic timing chip</li>
-                                    <li>✓ Course map and information</li>
-                                    <li>✓ Race kit and merchandise</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column -->
-                <div class="course-detail-right">
-                    <!-- GPX Download -->
-                    <div class="detail-section sticky">
-                        <h2>Download Course File</h2>
-                        <div class="gpx-download">
-                            <p class="gpx-description">Download the course in GPX format for use with your GPS device or running app</p>
-                            <a href="#" class="btn-download" download>
-                                <span class="download-icon">📥</span>
-                                Download GPX File
-                            </a>
-                            <p class="gpx-note">Compatible with: Garmin, Strava, AllTrails, Apple Maps, Google Maps</p>
-                        </div>
-                    </div>
-
-                    <!-- Race Fee Includes -->
-                    <div class="detail-section">
-                        <h2>Race Fee Includes</h2>
-                        <div class="fee-includes">
-                            <div class="fee-item">
-                                <span class="fee-icon">🏷️</span>
-                                <span>Race bib & timing chip</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-icon">💧</span>
-                                <span>Water & aid stations</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-icon">🩹</span>
-                                <span>Medical support</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-icon">🏅</span>
-                                <span>Finisher medal</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-icon">🎒</span>
-                                <span>Race kit & merchandise</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-icon">🍎</span>
-                                <span>Post-race snacks</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-icon">📜</span>
-                                <span>Certificate of completion</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-icon">📸</span>
-                                <span>Race photography</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pricing -->
-                    <div class="detail-section">
-                        <h2>Pricing</h2>
-                        <div class="pricing-detail">
-                            <div class="price-box early">
-                                <span class="price-label">Early Bird</span>
-                                <span class="price-label-small">Until 30 March 2027</span>
-                                <span class="price-value">€20</span>
-                                <span class="price-alt">40 BAM</span>
-                            </div>
-                            <div class="price-box regular">
-                                <span class="price-label">Regular Price</span>
-                                <span class="price-label-small">From 31 March 2027</span>
-                                <span class="price-value">€30</span>
-                            </div>
-                        </div>
-                        <a href="register.html" class="btn btn-primary" style="width: 100%; text-align: center;">Register Now</a>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Back Button -->
             <div class="back-link">
                 <a href="index.html#courses">← Back to Courses</a>
             </div>
@@ -270,12 +178,31 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2027 Prenj Sky Mountain Race</p>
-            <p>Organized by Mostarska Trail Liga</p>
-            <p>Registration opens January 1, 2027</p>
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2027 Prenj Sky Mountain Race</p>
+                    <p>Organized by Mostarska Trail Liga</p>
+                    <p>Registration opens January 1, 2027</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://facebook.com" target="_blank" class="social-icon" title="Facebook">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-icon" title="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.162c2.655 0 2.969.01 4.022.058 1.604.074 2.556.332 3.155.628.793.308 1.359.717 1.954 1.311.594.594 1.003 1.161 1.311 1.954.296.599.554 1.551.628 3.155.048 1.053.058 1.367.058 4.022s-.01 2.969-.058 4.022c-.074 1.604-.332 2.556-.628 3.155-.308.793-.717 1.359-1.311 1.954-.594.594-1.161 1.003-1.954 1.311-.599.296-1.551.554-3.155.628-1.053.048-1.367.058-4.022.058s-2.969-.01-4.022-.058c-1.604-.074-2.556-.332-3.155-.628-.793-.308-1.359-.717-1.954-1.311-.594-.594-1.003-1.161-1.311-1.954-.296-.599-.554-1.551-.628-3.155-.048-1.053-.058-1.367-.058-4.022s.01-2.969.058-4.022c.074-1.604.332-2.556.628-3.155.308-.793.717-1.359 1.311-1.954.594-.594 1.161-1.003 1.954-1.311.599-.296 1.551-.554 3.155-.628 1.053-.048 1.367-.058 4.022-.058z"/>
+                            <circle cx="12" cy="12" r="3.846" fill="white"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 
+    <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
     <script src="script.js"></script>
+    <script src="course-route.js"></script>
 </body>
 </html>
