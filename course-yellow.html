@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yellow Course - Prenj Sky 2027</title>
+    <title>Yellow Course – Lynx - Prenj Sky 2027</title>
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -32,16 +32,16 @@
     <section class="race-hero">
         <img src="yellow.jpg" alt="Yellow Course on Prenj mountain" class="race-hero-image">
         <div class="container race-hero-body">
-            <span class="race-hero-tag">Intermediate Challenge Mountain Trail</span>
-            <h1>Yellow Course<span class="race-hero-when">17 July 2027</span></h1>
-            <p class="race-hero-sub">Rujište → Mostar · Start at 08:00 AM</p>
+            <span class="race-hero-tag" data-i18n="yellowTag">Intermediate Challenge Mountain Trail</span>
+            <h1 data-i18n-html="yellowHeroTitle">Yellow Course – Lynx<span class="race-hero-when">Saturday 24 July 2027</span></h1>
+            <p class="race-hero-sub" data-i18n="loopHeroSub">Rujište loop · Start at 08:00 AM</p>
         </div>
         <nav class="race-nav" aria-label="Race sections">
             <div class="container">
-                <a href="#route">Route</a>
-                <a href="#info">Race info</a>
-                <a href="#equipment">Equipment</a>
-                <a href="register.html">Register</a>
+                <a href="#route" data-i18n="navRoute">Route</a>
+                <a href="#info" data-i18n="navRaceInfo">Race info</a>
+                <a href="#equipment" data-i18n="navEquipment">Equipment</a>
+                <a href="register.html" data-i18n="register">Register</a>
             </div>
         </nav>
     </section>
@@ -49,10 +49,10 @@
     <!-- Stats -->
     <section class="container">
         <dl class="race-stats">
-            <div class="race-stat" data-reveal><dt>Distance</dt><dd><span data-count="20">20</span><small>km</small></dd></div>
-            <div class="race-stat" data-reveal><dt>Elevation gain</dt><dd><span data-count="1400">1,400</span><small>m</small></dd></div>
-            <div class="race-stat" data-reveal><dt>Highest point</dt><dd><span data-count="2150">2,150</span><small>m</small></dd></div>
-            <div class="race-stat" data-reveal><dt>Time limit</dt><dd><span data-count="4">4</span><small>hours</small></dd></div>
+            <div class="race-stat" data-reveal><dt data-i18n="distance">Distance</dt><dd><span data-count="20">20</span><small>km</small></dd></div>
+            <div class="race-stat" data-reveal><dt data-i18n="elevationGain">Elevation gain</dt><dd><span data-count="1200">1,200</span><small>m</small></dd></div>
+            <div class="race-stat" data-reveal><dt data-i18n="highestPoint">Highest point</dt><dd><span data-count="1970">1,970</span><small>m</small></dd></div>
+            <div class="race-stat" data-reveal><dt data-i18n="timeLimit">Time limit</dt><dd><span data-count="7">7</span><small data-i18n="hours">hours</small></dd></div>
         </dl>
     </section>
 
@@ -64,31 +64,31 @@
                 <div class="route-km"><span data-route-km>0.0</span> / 20 km</div>
                 <svg class="route-profile" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
                     <defs><clipPath id="routeProfileClip"><rect data-route-clip x="0" y="0" width="0" height="200"/></clipPath></defs>
-                    <polygon class="route-profile-bg" points="0,200 0,180 30,170 60,155 90,135 120,110 150,85 180,70 210,65 240,75 270,95 300,110 330,125 360,135 390,145 420,155 450,160 480,165 510,170 540,175 570,180 600,180 600,200"/>
-                    <polygon class="route-profile-fill" clip-path="url(#routeProfileClip)" points="0,200 0,180 30,170 60,155 90,135 120,110 150,85 180,70 210,65 240,75 270,95 300,110 330,125 360,135 390,145 420,155 450,160 480,165 510,170 540,175 570,180 600,180 600,200"/>
+                    <polygon class="route-profile-bg" points="0,200 0,180 15,172 30,158 45,154 60,148 75,148 90,151 105,131 120,133 135,133 150,128 165,123 180,119 195,115 210,113 225,109 240,96 255,79 270,65 285,49 300,21 315,25 330,38 345,52 360,69 375,102 390,115 405,114 420,123 435,116 450,126 465,127 480,129 495,130 510,138 525,145 540,149 555,151 570,154 585,167 600,176 600,200"/>
+                    <polygon class="route-profile-fill" clip-path="url(#routeProfileClip)" points="0,200 0,180 15,172 30,158 45,154 60,148 75,148 90,151 105,131 120,133 135,133 150,128 165,123 180,119 195,115 210,113 225,109 240,96 255,79 270,65 285,49 300,21 315,25 330,38 345,52 360,69 375,102 390,115 405,114 420,123 435,116 450,126 465,127 480,129 495,130 510,138 525,145 540,149 555,151 570,154 585,167 600,176 600,200"/>
                 </svg>
             </div>
         </div>
         <div class="route-flow">
             <article class="route-chapter" data-km="0">
                 <div class="route-panel">
-                    <span class="route-panel-km">Start · Rujište · 0 km</span>
-                    <h2>The Route</h2>
-                    <p>The Yellow Course is designed for experienced trail runners seeking a significant challenge. This technically demanding route features varied elevation changes with spectacular mountain views that reward the extra effort required.</p>
+                    <span class="route-panel-km" data-i18n="chapterStart">Start · Rujište · 0 km</span>
+                    <h2 data-i18n="theRoute">The Route</h2>
+                    <p data-i18n="yellowRoute1">The Yellow Course is designed for experienced trail runners seeking a significant challenge. This technically demanding route features varied elevation changes with spectacular mountain views that reward the extra effort required.</p>
                 </div>
             </article>
-            <article class="route-chapter" data-km="10">
+            <article class="route-chapter" data-km="10.9">
                 <div class="route-panel">
-                    <span class="route-panel-km">Checkpoint · 10 km</span>
-                    <h2>Technical terrain</h2>
-                    <p>Runners will navigate technical terrain, including rocky sections and exposed ridges. The course showcases the stunning alpine landscape and geological formations unique to the Prenj region. With a substantial elevation gain, this course offers an excellent opportunity to test your mountain trail running abilities in a supported environment.</p>
+                    <span class="route-panel-km" data-i18n="yellowCheckpoint">Checkpoint · Sivadije · 10.9 km</span>
+                    <h2 data-i18n="yellowRoute2Title">Technical terrain</h2>
+                    <p data-i18n="yellowRoute2">Runners will navigate technical terrain, including rocky sections and exposed ridges. The course showcases the stunning alpine landscape and geological formations unique to the Prenj region. With a substantial elevation gain, this course offers an excellent opportunity to test your mountain trail running abilities in a supported environment.</p>
                 </div>
             </article>
             <article class="route-chapter" data-km="20">
                 <div class="route-panel">
-                    <span class="route-panel-km">Finish · Mostar · 20 km</span>
-                    <h2>Finish in Mostar</h2>
-                    <p>Multiple aid stations are strategically positioned throughout the course, with experienced support staff and medical personnel at key checkpoints ensuring runner safety and wellbeing.</p>
+                    <span class="route-panel-km" data-i18n="yellowFinish">Finish · Rujište · 20 km</span>
+                    <h2 data-i18n="backToRujiste">Back to Rujište</h2>
+                    <p data-i18n="yellowRoute3">Multiple aid stations are strategically positioned throughout the course, with experienced support staff and medical personnel at key checkpoints ensuring runner safety and wellbeing.</p>
                 </div>
             </article>
         </div>
@@ -97,69 +97,69 @@
     <!-- Race Info -->
     <section class="race-section race-section--stone" id="info">
         <div class="container">
-            <h2 class="race-h2">Race info</h2>
+            <h2 class="race-h2" data-i18n="navRaceInfo">Race info</h2>
             <div class="race-info-grid">
                 <article class="race-info-card" data-reveal>
-                    <h3>Start &amp; finish</h3>
+                    <h3 data-i18n="startFinish">Start &amp; finish</h3>
                     <ul class="race-info-list">
-                        <li><strong>📅 Date</strong><span>17 July 2027</span></li>
-                        <li><strong>⏰ Start time</strong><span>08:00 AM</span></li>
-                        <li><strong>📍 Start point</strong><span>Rujiste</span></li>
-                        <li><strong>🏁 Finish point</strong><span>Mostar</span></li>
+                        <li data-i18n-html="lineDate"><strong>Date:</strong> Saturday 24 July 2027</li>
+                        <li data-i18n-html="lineStartTime"><strong>Start time:</strong> 08:00 AM</li>
+                        <li data-i18n-html="lineStartPoint"><strong>Start point:</strong> Rujiste</li>
+                        <li data-i18n-html="lineFinishPoint"><strong>Finish point:</strong> Rujiste</li>
                     </ul>
                 </article>
                 <article class="race-info-card" data-reveal>
-                    <h3>Time limits &amp; cutoffs</h3>
+                    <h3 data-i18n="timeLimitsCutoffs">Time limits &amp; cutoffs</h3>
                     <ul class="race-info-list">
-                        <li><strong>Total time limit: 4 hours</strong><span>Must finish by 12:00 PM (started at 08:00 AM)</span></li>
-                        <li><strong>Checkpoint cutoff (10 km mark): 1 hour 45 minutes</strong><span>Runners not reaching this checkpoint by this time will be swept from course</span></li>
-                        <li><strong>Course closure: 12:00 PM (noon)</strong><span>All aid stations will close at this time regardless of time limit</span></li>
+                        <li data-i18n-html="yellowCutoff1"><strong>Total time limit: 7 hours</strong><span>Must finish by 03:00 PM (started at 08:00 AM)</span></li>
+                        <li data-i18n-html="yellowCutoff2"><strong>Checkpoint cutoff (10 km mark): 1 hour 45 minutes</strong><span>Runners not reaching this checkpoint by this time will be swept from course</span></li>
+                        <li data-i18n-html="yellowCutoff3"><strong>Course closure: 03:00 PM</strong><span>All aid stations will close at this time regardless of time limit</span></li>
                     </ul>
                 </article>
                 <article class="race-info-card" data-reveal>
-                    <h3>Elevation</h3>
+                    <h3 data-i18n="elevation">Elevation</h3>
                     <ul class="race-info-list">
-                        <li><strong>Total elevation gain</strong><span>1400 m</span></li>
-                        <li><strong>Highest point</strong><span>2,150 m</span></li>
-                        <li><strong>Lowest point</strong><span>750 m</span></li>
-                        <li><strong>Average grade</strong><span>7%</span></li>
+                        <li><strong data-i18n="totalElevationGain">Total elevation gain</strong><span>1,200 m</span></li>
+                        <li><strong data-i18n="highestPoint">Highest point</strong><span>1,970 m</span></li>
+                        <li><strong data-i18n="lowestPoint">Lowest point</strong><span>1,100 m</span></li>
+                        <li><strong data-i18n="averageGrade">Average grade</strong><span>7%</span></li>
                     </ul>
                 </article>
                 <article class="race-info-card" data-reveal>
-                    <h3>Race bib pickup</h3>
-                    <p><strong>Rujiste Race HQ</strong><br>Mountain Trailhead Parking Area<br>Prenj, Mostar</p>
-                    <p><strong>Race Day:</strong> 06:00 AM - 07:30 AM<br>Arrive early to collect your bib and timing chip</p>
-                    <p><strong>What you'll receive:</strong><br>✓ Race bib with number<br>✓ Electronic timing chip<br>✓ Course map and information<br>✓ Race kit and merchandise</p>
+                    <h3 data-i18n="bibPickup">Race bib pickup</h3>
+                    <p data-i18n-html="bibLocation"><strong>Rujiste Race HQ</strong><br>Mountain Trailhead Parking Area<br>Prenj, Mostar</p>
+                    <p data-i18n-html="bibDay"><strong>Race Day:</strong> 06:00 AM - 07:30 AM<br>Arrive early to collect your bib and timing chip</p>
+                    <p data-i18n-html="bibReceive"><strong>What you'll receive:</strong><br>✓ Race bib with number<br>✓ Electronic timing chip<br>✓ Course map and information<br>✓ Race kit and merchandise</p>
                 </article>
                 <article class="race-info-card" data-reveal>
-                    <h3>Race fee includes</h3>
+                    <h3 data-i18n="feeIncludes">Race fee includes</h3>
                     <ul class="race-info-list">
-                        <li>🏷️ Race bib &amp; timing chip</li>
-                        <li>💧 Water &amp; aid stations</li>
-                        <li>🩹 Medical support</li>
-                        <li>🏅 Finisher medal</li>
-                        <li>🎒 Race kit &amp; merchandise</li>
-                        <li>🍎 Post-race snacks</li>
-                        <li>📜 Certificate of completion</li>
-                        <li>📸 Race photography</li>
+                        <li data-i18n="feeBib">🏷️ Race bib &amp; timing chip</li>
+                        <li data-i18n="feeWater">💧 Water &amp; aid stations</li>
+                        <li data-i18n="feeMedical">🩹 Medical support</li>
+                        <li data-i18n="feeMedal">🏅 Finisher medal</li>
+                        <li data-i18n="feeKit">🎒 Race kit &amp; merchandise</li>
+                        <li data-i18n="feeSnacks">🍎 Post-race snacks</li>
+                        <li data-i18n="feeCertificate">📜 Certificate of completion</li>
+                        <li data-i18n="feePhoto">📸 Race photography</li>
                     </ul>
                 </article>
                 <article class="race-info-card" data-reveal>
-                    <h3>Pricing</h3>
+                    <h3 data-i18n="pricing">Pricing</h3>
                     <div class="race-info-prices">
-                        <div class="race-info-price"><span>Early Bird</span><strong>€30</strong><span>Until 30 March 2027</span></div>
-                        <div class="race-info-price"><span>Regular Price</span><strong>€40</strong><span>From 31 March 2027</span></div>
+                        <div class="race-info-price"><span data-i18n="earlyBirdTitle">Early Bird</span><strong>€30</strong><span data-i18n="untilMarch">Until 30 March 2027</span></div>
+                        <div class="race-info-price"><span data-i18n="regularPrice">Regular Price</span><strong>€40</strong><span data-i18n="fromMarch">From 31 March 2027</span></div>
                     </div>
-                    <a href="register.html" class="btn btn-primary">Register Now</a>
+                    <a href="register.html" class="btn btn-primary" data-i18n="registerNow">Register Now</a>
                 </article>
                 <article class="race-info-card" data-reveal>
-                    <h3>Download course file</h3>
-                    <p class="gpx-description">Download the course in GPX format for use with your GPS device or running app</p>
-                    <a href="#" class="btn-download" download>
+                    <h3 data-i18n="downloadCourseFile">Download course file</h3>
+                    <p class="gpx-description" data-i18n="gpxDescription">Download the course in GPX format for use with your GPS device or running app</p>
+                    <a href="Rujiste-Bijele_Vode-Sivadije-Povratak.gpx" class="btn-download" download>
                         <span class="download-icon">📥</span>
-                        Download GPX File
+                        <span data-i18n="downloadGpx">Download GPX File</span>
                     </a>
-                    <p class="gpx-note">Compatible with: Garmin, Strava, AllTrails, Apple Maps, Google Maps</p>
+                    <p class="gpx-note" data-i18n="gpxNote">Compatible with: Garmin, Strava, AllTrails, Apple Maps, Google Maps</p>
                 </article>
             </div>
         </div>
@@ -168,19 +168,19 @@
     <!-- Equipment -->
     <section class="race-section" id="equipment">
         <div class="container">
-            <h2 class="race-h2">Obligatory equipment</h2>
+            <h2 class="race-h2" data-i18n="obligatoryEquipment">Obligatory equipment</h2>
             <div class="equip-grid">
-                <div class="equip-item" data-reveal><span class="equip-icon">👟</span><div><strong>Trail Running Shoes</strong><p>Must be specifically designed for trail running with excellent ankle support and aggressive grip</p></div></div>
-                <div class="equip-item" data-reveal><span class="equip-icon">💧</span><div><strong>Hydration Pack or Bottle</strong><p>Minimum 1.5 liters capacity. Adequate hydration is critical on this course</p></div></div>
-                <div class="equip-item" data-reveal><span class="equip-icon">🎒</span><div><strong>Backpack</strong><p>Lightweight pack (15-20L) with good weight distribution for carrying supplies</p></div></div>
-                <div class="equip-item" data-reveal><span class="equip-icon">🆔</span><div><strong>Race Bib Number</strong><p>Must be worn visibly throughout the race for identification and timing</p></div></div>
-                <div class="equip-item" data-reveal><span class="equip-icon">📱</span><div><strong>Mobile Phone</strong><p>Essential for emergencies (must be fully charged)</p></div></div>
-                <div class="equip-item" data-reveal><span class="equip-icon">🏥</span><div><strong>Basic First Aid Kit</strong><p>Blister treatment, bandages, tape, pain relief, and any personal medications</p></div></div>
-                <div class="equip-item" data-reveal><span class="equip-icon">🍎</span><div><strong>Energy Supplements</strong><p>Energy gels, bars, or similar fuel for maintaining performance on the longer course</p></div></div>
+                <div class="equip-item" data-reveal><div><strong data-i18n="eqShoes">Trail Running Shoes</strong><p data-i18n="eqShoesYellow">Must be specifically designed for trail running with excellent ankle support and aggressive grip</p></div></div>
+                <div class="equip-item" data-reveal><div><strong data-i18n="eqHydration">Hydration Pack or Bottle</strong><p data-i18n="eqHydrationYellow">Minimum 1.5 liters capacity. Adequate hydration is critical on this course</p></div></div>
+                <div class="equip-item" data-reveal><div><strong data-i18n="eqBackpack">Backpack</strong><p data-i18n="eqBackpackYellow">Lightweight pack (15-20L) with good weight distribution for carrying supplies</p></div></div>
+                <div class="equip-item" data-reveal><div><strong data-i18n="eqBib">Race Bib Number</strong><p data-i18n="eqBibYellow">Must be worn visibly throughout the race for identification and timing</p></div></div>
+                <div class="equip-item" data-reveal><div><strong data-i18n="eqPhone">Mobile Phone</strong><p data-i18n="eqPhoneYellow">Essential for emergencies (must be fully charged)</p></div></div>
+                <div class="equip-item" data-reveal><div><strong data-i18n="eqFirstAid">Basic First Aid Kit</strong><p data-i18n="eqFirstAidYellow">Blister treatment, bandages, tape, pain relief, and any personal medications</p></div></div>
+                <div class="equip-item" data-reveal><div><strong data-i18n="eqEnergy">Energy Supplements</strong><p data-i18n="eqEnergyYellow">Energy gels, bars, or similar fuel for maintaining performance on the longer course</p></div></div>
             </div>
 
             <div class="back-link">
-                <a href="index.html#courses">← Back to Courses</a>
+                <a href="index.html#courses" data-i18n="backToCourses">← Back to Courses</a>
             </div>
         </div>
     </section>
@@ -190,9 +190,9 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-info">
-                    <p>&copy; 2027 Prenj Sky Mountain Race</p>
-                    <p>Organized by Mostarska Trail Liga</p>
-                    <p>Registration opens January 1, 2027</p>
+                    <p data-i18n="footer">&copy; 2027 Prenj Sky Mountain Race</p>
+                    <p data-i18n="footerOrganizer">Organized by Mostarska Trail Liga</p>
+                    <p data-i18n="footerRegistration">Registration opens January 1, 2027</p>
                 </div>
                 <div class="footer-social">
                     <a href="https://facebook.com" target="_blank" class="social-icon" title="Facebook">

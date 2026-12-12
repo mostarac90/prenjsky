@@ -154,7 +154,7 @@ body {
     justify-content: center;
     overflow: hidden;
     color: var(--white);
-    text-align: center;
+    text-align: left;
     border-bottom: 4px solid;
     border-image: linear-gradient(to right,
         var(--yellow) 0 33.333%,
@@ -185,7 +185,7 @@ body {
 .hero-content {
     position: relative;
     z-index: 3;
-    max-width: 800px;
+    width: 100%;
     padding: 2rem;
     animation: fadeInUp 0.8s ease-out;
 }
@@ -218,6 +218,15 @@ body {
     text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
 }
 
+.hero-slogan {
+    font-size: 1.25rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    margin: -0.75rem 0 1.5rem 0;
+    opacity: 0.9;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
 .hero-location {
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
@@ -234,6 +243,7 @@ body {
 }
 
 .hero-description {
+    max-width: 600px;
     font-size: 1rem;
     line-height: 1.8;
     margin-bottom: 2rem;
@@ -264,6 +274,147 @@ body {
     transform: translateY(-5px);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
     background: #ffc107;
+}
+
+/* Round volunteer and sponsor badges in the hero, with a slowly turning dashed ring */
+.hero-badges {
+    position: absolute;
+    right: max(6%, calc((100% - 1200px) / 2 + 52px));
+    bottom: 12%;
+    z-index: 4;
+    display: flex;
+    gap: 2rem;
+}
+
+.hero-badge {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.25rem;
+    background: #c0392b;
+    color: var(--white);
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.hero-badge::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.6);
+    animation: badge-spin 24s linear infinite;
+}
+
+.hero-badge:hover {
+    background: #a93226;
+    transform: scale(1.06);
+}
+
+.hero-badge--sponsor {
+    background: #111111;
+}
+
+.hero-badge--sponsor:hover {
+    background: #2c2c2c;
+}
+
+.hero-badge:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 6px;
+}
+
+.hero-badge small {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 0.5rem;
+}
+
+.hero-badge b {
+    font-size: 1.4rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+@keyframes badge-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-badge::before { animation: none; }
+}
+
+@media (max-width: 1200px) {
+    .hero {
+        flex-direction: column;
+    }
+
+    .hero-badges {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        align-self: stretch;
+        justify-content: flex-start;
+        padding: 0 52px;
+        margin-bottom: 2.5rem;
+    }
+
+    .hero-badge {
+        width: 140px;
+        height: 140px;
+    }
+
+    .hero-badge b {
+        font-size: 1.15rem;
+    }
+}
+
+/* Join the team section on the front page */
+.join {
+    padding: 4rem 2rem;
+    background: var(--white);
+}
+
+.join h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+}
+
+.join-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.join-card {
+    background: var(--light-gray);
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.join-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.join-card p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
 }
 
 @media (max-width: 1024px) {
@@ -1093,7 +1244,8 @@ body {
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
     width: 100%;
     padding: 0.8rem;
     border: 1px solid var(--border-color);
@@ -1103,7 +1255,8 @@ body {
 }
 
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.form-group textarea:focus {
     outline: none;
     border-color: var(--primary-color);
     box-shadow: 0 0 5px rgba(44, 62, 80, 0.1);
@@ -2231,42 +2384,72 @@ body {
     margin-top: 0.8rem;
 }
 
+/* Race info: open columns divided by a thin top rule, no card boxes */
 .race-info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+}
+
+@media (min-width: 700px) {
+    .race-info-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1150px) {
+    .race-info-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 .race-info-card {
-    background: var(--white);
-    padding: 1.8rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 1.75rem 0 2rem;
+    border-top: 1px solid rgba(44, 62, 80, 0.18);
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
 }
 
 .race-info-card h3 {
-    font-size: 1.1rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+    line-height: 1.15;
     color: var(--primary-color);
-    margin-bottom: 1rem;
+}
+
+/* Small slanted square in the course colour before each heading */
+.race-info-card h3::before {
+    content: "";
+    flex: none;
+    width: 0.55em;
+    height: 0.55em;
+    background: var(--race);
+    transform: skewX(-14deg);
 }
 
 .race-info-card p + p {
-    margin-top: 0.8rem;
+    margin-top: 0.25rem;
 }
 
 .race-info-list {
     list-style: none;
+    display: grid;
+    gap: 0.4rem;
 }
 
+/* Short dash instead of a bullet */
 .race-info-list li {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--light-gray);
+    position: relative;
+    padding-left: 1.1rem;
 }
 
-.race-info-list li:last-child {
-    border-bottom: none;
+.race-info-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.5rem;
+    height: 1px;
+    background: currentColor;
 }
 
 .race-info-list span {
@@ -2314,10 +2497,6 @@ body {
     background: #fafafa;
     border-left: 3px solid var(--race);
     border-radius: 0 6px 6px 0;
-}
-
-.equip-icon {
-    font-size: 1.8rem;
 }
 
 .equip-item p {
