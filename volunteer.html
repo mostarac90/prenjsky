@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Volunteer - Prenj Sky 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Prenj Sky 2027</div>
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#courses" class="nav-link">Courses</a></li>
+                    <li><a href="register.html" class="nav-link">Register</a></li>
+                    <li><a href="participants.html" class="nav-link">Participants</a></li>
+                    <li><a href="info.html" class="nav-link">Info</a></li>
+                </ul>
+                <div class="language-picker">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="bs">BS</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Volunteer Section -->
+    <section id="volunteer" class="registration">
+        <div class="container">
+            <h2 data-i18n="volunteerTitle">Become a Prenj Sky volunteer</h2>
+            <div class="registration-container">
+                <form class="registration-form" id="volunteerForm">
+                    <div class="form-group">
+                        <label for="name" data-i18n="fullName">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" data-i18n="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="phoneRequired">Phone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role" data-i18n="helpWhere">Where would you like to help? *</label>
+                        <select id="role" name="role" required>
+                            <option value="" data-i18n="chooseRole">Choose a role...</option>
+                            <option value="marking" data-i18n="optMarking">Course marking</option>
+                            <option value="aid-station" data-i18n="optAidStation">Aid station</option>
+                            <option value="checkpoint" data-i18n="optCheckpoint">Checkpoint</option>
+                            <option value="start-finish" data-i18n="optStartFinish">Start &amp; finish area</option>
+                            <option value="anywhere" data-i18n="optAnywhere">Wherever I am needed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" data-i18n="message">Message</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button" data-i18n="becomeVolunteer">Become a volunteer</button>
+                </form>
+
+                <div class="registration-info">
+                    <h3 data-i18n="volunteeringAt">Volunteering at Prenj Sky</h3>
+                    <ul>
+                        <li data-i18n-html="volMarking"><strong>Course marking:</strong> Mark the trails before race day</li>
+                        <li data-i18n-html="volAid"><strong>Aid stations:</strong> Serve water and food to runners</li>
+                        <li data-i18n-html="volCheckpoints"><strong>Checkpoints:</strong> Record runners and keep them safe</li>
+                        <li data-i18n-html="volStartFinish"><strong>Start &amp; finish:</strong> Welcome runners in Rujište</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p data-i18n="footer">&copy; 2027 Prenj Sky Mountain Race</p>
+                    <p data-i18n="footerOrganizer">Organized by Mostarska Trail Liga</p>
+                    <p data-i18n="footerRegistration">Registration opens January 1, 2027</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://facebook.com" target="_blank" class="social-icon" title="Facebook">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-icon" title="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.162c2.655 0 2.969.01 4.022.058 1.604.074 2.556.332 3.155.628.793.308 1.359.717 1.954 1.311.594.594 1.003 1.161 1.311 1.954.296.599.554 1.551.628 3.155.048 1.053.058 1.367.058 4.022s-.01 2.969-.058 4.022c-.074 1.604-.332 2.556-.628 3.155-.308.793-.717 1.359-1.311 1.954-.594.594-1.161 1.003-1.954 1.311-.599.296-1.551.554-3.155.628-1.053.048-1.367.058-4.022.058s-2.969-.01-4.022-.058c-1.604-.074-2.556-.332-3.155-.628-.793-.308-1.359-.717-1.954-1.311-.594-.594-1.003-1.161-1.311-1.954-.296-.599-.554-1.551-.628-3.155-.048-1.053-.058-1.367-.058-4.022s.01-2.969.058-4.022c.074-1.604.332-2.556.628-3.155.308-.793.717-1.359 1.311-1.954.594-.594 1.161-1.003 1.954-1.311.599-.296 1.551-.554 3.155-.628 1.053-.048 1.367-.058 4.022-.058z"/>
+                            <circle cx="12" cy="12" r="3.846" fill="white"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
